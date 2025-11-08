@@ -1,0 +1,29 @@
+- name: Deploy EMS Fullstack Application on Minikube Kubernetes Cluster
+  hosts: localhost
+  tasks:
+    - name: Build backend Docker image
+      command: docker build -t ems-backend:latest ../backend
+
+    - name: Build frontend Docker image
+      command: docker build -t ems-frontend:latest ../frontend
+
+    - name: Start Minikube (if not running)
+      command: minikube start
+
+    - name: Load backend image into Minikube
+      command: minikube image load ems-backend:latest
+
+    - name: Load frontend image into Minikube
+      command: minikube image load ems-frontend:latest
+
+    - name: Deploy backend on Kubernetes
+      command: kubectl apply -f ../k8s/backend-deployment.yml
+
+    - name: Deploy frontend on Kubernetes
+      command: kubectl apply -f ../k8s/frontend-deployment.yml
+
+    - name: Show running pods
+      command: kubectl get pods
+
+    - name: Show services
+      command: kubectl get svc
